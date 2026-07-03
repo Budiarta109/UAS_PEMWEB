@@ -1,0 +1,62 @@
+/*
+SQLyog Professional v12.5.1 (64 bit)
+Disesuaikan agar kompatibel dengan MySQL 5.7 ke bawah / MariaDB
+*/
+
+/*!40101 SET NAMES utf8 */;
+
+/*!40101 SET SQL_MODE=''*/;
+
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+-- Mengubah collation database ke utf8mb4_general_ci
+CREATE DATABASE IF NOT EXISTS `db_toko` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
+USE `db_toko`;
+
+/*Table structure for table `products` */
+
+DROP TABLE IF EXISTS `products`;
+
+-- Mengubah collation tabel ke utf8mb4_general_ci
+CREATE TABLE `products` (
+  `id_p` INT NOT NULL,
+  `nama_p` VARCHAR(50) DEFAULT NULL,
+  `harga_beli` DOUBLE DEFAULT NULL,
+  `harga_jual` DOUBLE DEFAULT NULL,
+  `stok` INT DEFAULT NULL,
+  `status` VARCHAR(20) DEFAULT NULL,
+  PRIMARY KEY (`id_p`)
+) ENGINE=INNODB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+/*Data for the table `products` */
+
+INSERT INTO `products`(`id_p`,`nama_p`,`harga_beli`,`harga_jual`,`stok`,`status`) VALUES (1,'Dancow 70gr Vanilla',72000,85000,35,'1');
+INSERT INTO `products`(`id_p`,`nama_p`,`harga_beli`,`harga_jual`,`stok`,`status`) VALUES (2,'Ultra Milk 200ml Coklat',6500,9500,20,'0');
+
+/*Table structure for table `users` */
+
+DROP TABLE IF EXISTS `users`;
+
+-- Mengubah collation tabel ke utf8mb4_general_ci
+CREATE TABLE `users` (
+  `id` INT NOT NULL,
+  `nama_lengkap` VARCHAR(50) DEFAULT NULL,
+  `username` VARCHAR(20) DEFAULT NULL,
+  `password` VARCHAR(20) DEFAULT NULL,
+  `status` VARCHAR(20) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=INNODB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+/*Data for the table `users` */
+
+INSERT INTO `users`(`id`,`nama_lengkap`,`username`,`password`,`status`) VALUES (1,'Pekerja','Pekerja','123','aktif');
+INSERT INTO `users`(`id`,`nama_lengkap`,`username`,`password`,`status`) VALUES (2,'Pekerja','Pekerja2','456','aktif');
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;`users`
